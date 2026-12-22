@@ -73,7 +73,7 @@ const nav=document.getElementById('nav');
 nav.innerHTML=pages.map(p=>`<button data-p="${p[0]}" onclick="go('${p[0]}')"><span>${p[1]}</span>${p[2]}</button>`).join('');
 function go(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));scrollTo(0,0)}go('inicio');
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Pra instalar a amostra: toque nos ⋮ do navegador e em "Instalar aplicativo" / "Adicionar à tela inicial".')};
+document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Pra instalar a amostra: toque nos ⋮ do navegador e em "Adicionar à tela inicial".')};
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
 const msg=`📦 NOVO PEDIDO DE ENTREGA — João De Aquino Entregas\n\n👤 Nome: ${v('nome')}\n📱 WhatsApp: ${v('fone')||'-'}\n📍 Coleta: ${v('coleta')}\n🏠 Entrega: ${v('entrega')}\n📦 O que entregar: ${v('oque')}\n🕐 Quando: ${v('quando')}\n📝 Obs.: ${v('obs')||'-'}`;
 const p=document.getElementById('preview');p.style.display='block';p.textContent='✅ É assim que o pedido chega no WhatsApp do João (amostra — nada foi enviado):\n\n'+msg;p.scrollIntoView({behavior:'smooth'})};
